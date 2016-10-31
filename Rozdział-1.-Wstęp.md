@@ -2,7 +2,7 @@
 ## 1.1 O Box2D
 Box2D jest biblioteką umożliwiającą dwuwymiarową symulację brył sztywnych w grach. Programiści mogą z niej skorzystać by nadać obiektom realistyczny ruch i sprawić by świat gry był bardziej interaktywny. Z punktu widzenia silnika gry, silnik fizyczny to tylko system do proceduralnej animacji. 
 
-Box2D zostało napisane w przenośnym kodzie C++. Większość typów zdefiniowanych w silniku zaczynają się prefixem 'b2'.
+Box2D zostało napisane w przenośnym kodzie C++. Większość typów zdefiniowanych w silniku zaczynaja się prefixem 'b2'.
 Mam nadzieję, że wystarczy to by uniknąć konfliktów w nazewnictwie z twoim silnikiem gry.
 
 ## 1.2 Wymagania

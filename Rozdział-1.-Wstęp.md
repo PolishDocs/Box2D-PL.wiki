@@ -2,7 +2,7 @@
 ## 1.1 O Box2D
 Box2D jest biblioteką umożliwiającą dwuwymiarową symulację brył sztywnych w grach. Programiści mogą z niej skorzystać by nadać obiektom realistyczny ruch i sprawić by świat gry był bardziej interaktywny. Z punktu widzenia silnika gry, silnik fizyczny to tylko system do proceduralnej animacji. 
 
-Box2D zostało napisane w przenośnym kodzie C++. Większość typów zdefiniowanych w silniku zaczynaja się prefixem 'b2'.
+Box2D zostało napisane w przenośnym kodzie C++. Większość typów zdefiniowanych w silniku zaczyna się prefixem 'b2'.
 Mam nadzieję, że wystarczy to by uniknąć konfliktów w nazewnictwie z twoim silnikiem gry.
 
 ## 1.2 Wymagania
@@ -10,7 +10,7 @@ W tej dokumentacji zakładam, że znasz podstawowe zagadnienia fizyczne jak masa
 
 Box2D został stworzony jako częśc kursu fizycznego na Game Developer Conference. Możesz pobrać te kursy z sekcji download na [oficjalnej stronie Box2D](http://box2d.org)
 
-Box2D jest napisany w C++, wymaga się więc od ciebie doświadczenia w programowaniu w tym języku. Box2D nie powinno być twoim pierwszym projektem w C++! Powinieneś nie mieć problemu z kompilacją, linkowaniem i debugowaniem. 
+Box2D jest napisany w C++, wymaga się więc od ciebie doświadczenia w programowaniu w tym języku. Box2D nie powinno być twoim pierwszym projektem w C++! Powinieneś nie mieć problemu z kompilacją, linkowaniem oraz debugowaniem. 
 
 **Uwaga** 
 Przed pracą z Box2D naucz się programowania w C++.
@@ -24,5 +24,7 @@ Ta dokumentacja jest aktualizowana tylko wraz z wyjściem nowej wersji Box2D.
 
 ## 1.4 Feedback i informacje o błędach
 Jeśli masz pytanie lub chciałbyś podzielić się swoją opinią czy pomysłem, zostaw komentarz na [forum](http://www.box2d.org/forum/index.php). Jest to też świetne miejsce na wszelkiego rodzaju dyskusje.
+
 Problemy i błędy zgłaszaj na [GitHubie](https://github.com/erincatto/Box2D/issues).
+
 By upewnić się, że błąd na który natrafiłeś zostanie naprawiony, szczegółowo opisz problem. Idealne byłoby podanie kroków potrzebnych do reprodukcji błędu w środowisku testowym, o którym możesz przeczytać w tej dokumentacji.

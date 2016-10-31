@@ -15,7 +15,7 @@ Box2D jest napisany w C++, wymaga się więc od ciebie doświadczenia w programo
 **Uwaga** 
 Przed pracą z Box2D naucz się programowania w C++.
 
-Jest mnóstwo dobrych źródeł z których możesz się uczyć w internecie. Na przykład [cpp0x.pl](cpp0x.pl).
+Jest mnóstwo dobrych źródeł z których możesz się uczyć w internecie. Na przykład [cpp0x.pl](http://cpp0x.pl).
 
 ## 1.3 O tej dokumentacji
 Ta dokumentacja pokrywa większość API Box2D. Jednak, nie każdy jego aspekt jest poruszony. Zachęcam cię do zerknięcia na środowisko testowe (testbed), dołączone do Box2D by dowiedzieć się więcej. Baza kodu Box2D posiada komentarze sformatowane pod [Doxygen](http://www.stack.nl/~dimitri/doxygen/), więc łatwo jest stworzyć dokument opisujący API z hiperłączami.

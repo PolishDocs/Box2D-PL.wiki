@@ -40,21 +40,78 @@ Bryła materii na tyle silnie związana, że odległości między poszczególnym
 Jest twarda jak diament. W dalszej częsci dokumentacji używamy terminu _ciało_ wymiennie z terminem _ciało sztywne_.
 
 _**fixture** - fikstura_  
-Fikstura wiąże kształt z ciałem i nadaje mu materiałowe właściwości takie jak gęstość, tarcie i restytucja.
+Fikstura wiąże kształt z ciałem i nadaje mu materiałowe właściwości takie jak gęstość, tarcie i "odbijalność" ( ang. _restitution_).
 Fikstura umieszcza kształt w systemie kolizji (broad-phase), żeby mógł kolidować z innymi kształtami.
 
 _**constraint** - wiązanie_  
 Wiązanie to fizyczne ograniczenie które blokuje płaszczyzny swobody ruchu ciał. Dwuwymiarowe ciało ma 3 płaszczyzny swobody ruchu (dwie współrzędne przesunięcia i jedna współrzędna rotacji). Jeśli przypniemy ciało do ściany za pomocą szpilki (jak wahadło) to stworzyliścmy więzanie ograniczające ruch ciała względem ściany. W takiej sytuacji ciało może tylko obracać się dookoła szpilki, więc wiązanie ogranicza swobodę ruchu ciała na dwóch płaszczyznach.
 
 _**contact constraint** - wiązanie styczności_  
-Wyjątkowy rodzaj wiązania, stworzony by zapobiec penetracji ciał sztywnych i by symulować tarcie i restytucje.
+Wyjątkowy rodzaj wiązania, stworzony by zapobiec penetracji ciał sztywnych i by symulować tarcie i "odbijalnosć".
 Nie możesz stworzyć wiązania styczności, jest one tworzone automatycznie przez Box2D.
 
 _**joint** - połączenie_  
-Połączenie to wiązanie używane do trzymania dwóch lub więcej ciał razem. Box2D wspiera kilka typów połączeń:
+Połączenie to wiązanie używane do trzymania dwóch lub więcej ciał razem. Box2D obsługuje kilka typów połączeń:
 _revolute - obrotowe_, _prismatic - pryzmatyczne_, _distance - odległości_ i inne. Niektóre połaczenia mogą mieć granice i motory.
 
 _**joint limit** - granica połączenia_  
 Granica połączenia reguluje zasięg ruchu połączenia. Na przykład, ludzki łokieć umożliwia pewien ograniczony zakres ruchu. 
 
+_**joint motor** - motor połączenia_  
+Motor połączenia powoduje ruch połączonych ciał, zgodnie z płaszczyznami swobody ruchu. Na przykład, motor powoduje rotacje łokcia.
 
+_**world** - świat_  
+Fizyczny świat jest zbiorem ciał, fikstur i wiązań które oddziałowują ze sobą. Box2D umożliwia tworzenie wielu światów, jednak nie jest to zazwyczaj potrzebne czy pożądane.
+
+_**solver** - system liczący_  
+Świat fizyczny ma system liczący, który jest używany do postępu czasu i obsługiwania _wiązań styczności_ i _połączeń_.
+System liczący w Box2D jest wysoce wydajnym, iteracyjnym systemem o złożoności czasowej _O(n)_, gdzie _n_ jest liczbą wiązań. 
+
+_**continues collision** - kolizja ciągła_  
+Postęp czasu w systemie liczącym odbywa się przy użyciu dyskretnych kroków. Bez interwencji może to prowdzadzić do zjawiska zwanego tunnelingiem.
+
+![efekt tunnelingu](http://i.imgur.com/gopDljd.png)  
+Box2D posiada specjalne algorytmy by móc radzić sobie z tunnelingiem. Po pierwsze, algorytmy kolizyjne mogą posłużyć się interpolacją ruchu dwóch ciał by wyznaczyć czas kolizji (ang. _time of impact - TOI_). Po drugie, istnieje system który przesuwa ciała na pozycje ich pierwszego kontaktu i dopiero wtedy obsługuje kolizje.
+
+## 1.6 Moduły  
+Box2D składa się z trzech modułów: _Common_, _Collision_ i _Dynamics_. Moduł _Common_ zawiera kod do alokacji, obliczeń matematycznych i ustawień. Moduł _Collision_ zawiera definicje kształtów, i funkcji odpowiedzialnych za kolizje. A moduł _Dynamics_ odpowiedzialny jest za symulacje świata, ciał, fikstur i połączeń.  
+
+![Dynamics <- Common -> Collision -> Dynamics](https://google.github.io/liquidfun/Programmers-Guide/html/image_1.png)  
+
+## 1.7 Jednostki
+Box2D operuje na liczbach zmiennoprzecinkowych. Aby Box2D było w stanie dobrze spełniać swoje zadanie musiał zostać wprowadzony pewien zakres tolerancji dla wielkości obiektów. Ten zakres tolerancji został dostosowany do pracy z jednostkami metr-kilogram-sekunda (MKS). Konkretnie, Box2D został dostosowany do pracy z kształtami o wielkości między 0.1 a 10 metrów. Oznacza to, że obiekty o wielkości nie mniejszej niż puszka zupy i nie większej niż autobus, będą dobrze współpracowały z silnikiem. Obiekty statyczne (nie poruszające się), mogą mieć długość nawet do 50 metrów.
+
+Biorąc pod uwagę fakt, że Box2D operuje w dwwymiarowym świecie, intuicyjne wydaje się korzystanie z pikseli jako jednostki. Niestety prowadzi to do obniżenia jakości symulacji i możlwości wystąpienia dziwnych zachowań. Obiekt o długości 200 pikseli zostałby zinterpretowany przez Box2D jako 45 piętrowy budynek.  
+
+**Uwaga** Box2D jest przystosowany do układu jednostek MKS. Utrzymuj rozmiar poruszających się obiektów mneij więcej w granicach 0.1 - 10 metrów. Będziesz potrzebować jakiegoś systemu skalowania do renderowania tych obiektów. NIE UŻYWAJ PIKSELI.
+
+O ciałach w Box2D najlepiej jest myśleć jako poruszających się bilbordach, na których możesz umieścić swoje grafiki. Bilbord porusza się w systemie metrycznym jednak możesz skonwertować położenie w metrach na współrzędne w pikselach, korzystając z współczynnika skali. Mając dostęp do współrzędnych w pikselach możesz odpowiednio rozmieścić swoje sprite'y itp.
+
+Box2D korzysta z radianów do wyrażania kątów. Rotacja ciała przechowywana jest w radianach i może rosnąć w nieskończonść. Rozważ normalizację kątów rotacji swoich ciał jeśli kąt staje się zbyt duży (użyj _b2Body::SetAngle_).
+
+**Uwaga** Box2D wyraża kąty w radianach, nie stopniach.
+
+## 1.8 Fabryki i definicje  
+Szybkie zarządzanie pamięcią odgrywa główną rolę w projekcie API Box2D. Jeśli tworzysz _b2Body_ lub _b2Joint_ musisz wywołać funkcję tworzącą obiekt na rzecz b2World. Nie powinieneś próbować alokacji tych typów w żaden inny sposób.   
+
+Oto funkcje tworzące obiekt:  
+    
+    b2Body* b2World::CreateBody(const b2BodyDef* def)   
+    b2Joint* b2World::CreateJoint(const b2JointDef* def)
+
+A to odpowiadające nim funkcje usuwające obiekt:  
+
+    void b2World::DestroyBody(b2Body* body)
+    void b2World::DestroyJoint(b2Joint* joint)
+
+Gdy tworzysz ciało lub połączenie musisz je najpierw zdefiniować w kodzie. Te definicje zawierają wszelkie dane potrzebne do stworzenia ciała lub połączenia. To podejście zapobiega błędom przy tworzeniu obiektów, utrzymuje małą liczbę parametrów funkcji, zapewnia sensowne wartości domyślne i redukuje liczbę akcesorów (getterów).
+
+Fikstury(kształty) muszą być przypisane do ciała, więc są tworzone i usuwane za pomocą funkcji wywoływanych na rzecz b2Body:  
+
+    b2Fixture* b2Body::CreateFixture(const b2FixtureDef* def)
+    void b2Body::DestroyFixture(b2Fixture* fixture)  
+
+A to skrócony sposób stworzenia fikstury bezpośrednio z kształtu i gęstości:  
+    b2Fixture* b2Body::CreateFixture(const b2Shape* shape, float32 density)  
+
+Fabryki nie przechowują referencji do definicji. Możesz więc definiować obiekty na stosie i trzymać je w pamięci.

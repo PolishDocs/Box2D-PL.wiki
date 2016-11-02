@@ -104,24 +104,25 @@ Box2D korzysta z radianów do wyrażania kątów. Rotacja ciała przechowywana j
 Szybkie zarządzanie pamięcią odgrywa główną rolę w projekcie API Box2D. Jeśli tworzysz _b2Body_ lub _b2Joint_ musisz wywołać funkcję tworzącą obiekt na rzecz b2World. Nie powinieneś próbować alokacji tych typów w żaden inny sposób.   
 
 Oto funkcje tworzące obiekt:  
-    
-    b2Body* b2World::CreateBody(const b2BodyDef* def)   
-    b2Joint* b2World::CreateJoint(const b2JointDef* def)
-
+```c++   
+b2Body* b2World::CreateBody(const b2BodyDef* def); 
+b2Joint* b2World::CreateJoint(const b2JointDef* def);
+```
 A to odpowiadające nim funkcje usuwające obiekt:  
 
-    void b2World::DestroyBody(b2Body* body)
-    void b2World::DestroyJoint(b2Joint* joint)
-
+```c++  
+void b2World::DestroyBody(b2Body* body);
+void b2World::DestroyJoint(b2Joint* joint);
+```
 Gdy tworzysz ciało lub połączenie musisz je najpierw zdefiniować w kodzie. Te definicje zawierają wszelkie dane potrzebne do stworzenia ciała lub połączenia. To podejście zapobiega błędom przy tworzeniu obiektów, utrzymuje małą liczbę parametrów funkcji, zapewnia sensowne wartości domyślne i redukuje liczbę akcesorów (getterów).
 
 Fikstury(kształty) muszą być przypisane do ciała, więc są tworzone i usuwane za pomocą funkcji wywoływanych na rzecz b2Body:  
-
-    b2Fixture* b2Body::CreateFixture(const b2FixtureDef* def)
-    void b2Body::DestroyFixture(b2Fixture* fixture)  
-
+```c++ 
+b2Fixture* b2Body::CreateFixture(const b2FixtureDef* def);
+void b2Body::DestroyFixture(b2Fixture* fixture);  
+```
 A to skrócony sposób stworzenia fikstury bezpośrednio z kształtu i gęstości:  
-
-    b2Fixture* b2Body::CreateFixture(const b2Shape* shape, float32 density)  
-
+```c++ 
+b2Fixture* b2Body::CreateFixture(const b2Shape* shape, float32 density);  
+```
 Fabryki nie przechowują referencji do definicji. Możesz więc definiować obiekty na stosie i trzymać je w pamięci.

@@ -5,8 +5,8 @@
 - [ 1.4 Wsparcie i informacje o błędach](https://github.com/PolishDocs/Box2D-PL/wiki/Rozdzia%C5%82-1.-Wst%C4%99p#14-wsparcie-i-informacje-o-b%C5%82%C4%99dach)  
 - [ 1.5 Podstawowe pojęcia](https://github.com/PolishDocs/Box2D-PL/wiki/Rozdzia%C5%82-1.-Wst%C4%99p#15-podstawowe-poj%C4%99cia)  
 - [ 1.6 Moduły](https://github.com/PolishDocs/Box2D-PL/wiki/Rozdzia%C5%82-1.-Wst%C4%99p#16-modu%C5%82y)  
-- [ 1.7 Fabryki i definicje](https://github.com/PolishDocs/Box2D-PL/wiki/Rozdzia%C5%82-1.-Wst%C4%99p#17-jednostki)  
-
+- [ 1.7 Jednostki](https://github.com/PolishDocs/Box2D-PL/wiki/Rozdzia%C5%82-1.-Wst%C4%99p#17-jednostki)    
+- [ 1.8 Fabryki i definicje](https://github.com/PolishDocs/Box2D-PL/wiki/Rozdzia%C5%82-1.-Wst%C4%99p#18-fabryki-i-definicje)
 
 ## 1.1 O Box2D
 Box2D jest biblioteką umożliwiającą dwuwymiarową symulację ciał sztywnych w grach. Programiści mogą z niej skorzystać by nadać obiektom realistyczny ruch i sprawić by świat gry był bardziej interaktywny. Z punktu widzenia silnika gry, silnik fizyczny to tylko system do proceduralnej animacji. 

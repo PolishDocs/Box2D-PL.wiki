@@ -112,6 +112,7 @@ Fikstury(kształty) muszą być przypisane do ciała, więc są tworzone i usuw
     void b2Body::DestroyFixture(b2Fixture* fixture)  
 
 A to skrócony sposób stworzenia fikstury bezpośrednio z kształtu i gęstości:  
+
     b2Fixture* b2Body::CreateFixture(const b2Shape* shape, float32 density)  
 
 Fabryki nie przechowują referencji do definicji. Możesz więc definiować obiekty na stosie i trzymać je w pamięci.

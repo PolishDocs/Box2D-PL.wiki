@@ -90,9 +90,9 @@ Box2D składa się z trzech modułów: _Common_, _Collision_ i _Dynamics_. Modu�
 ## 1.7 Jednostki
 Box2D operuje na liczbach zmiennoprzecinkowych. Aby Box2D było w stanie dobrze spełniać swoje zadanie musiał zostać wprowadzony pewien zakres tolerancji dla wielkości obiektów. Ten zakres tolerancji został dostosowany do pracy z jednostkami metr-kilogram-sekunda (MKS). Konkretnie, Box2D został dostosowany do pracy z kształtami o wielkości między 0.1 a 10 metrów. Oznacza to, że obiekty o wielkości nie mniejszej niż puszka zupy i nie większej niż autobus, będą dobrze współpracowały z silnikiem. Obiekty statyczne (nie poruszające się), mogą mieć długość nawet do 50 metrów.
 
-Biorąc pod uwagę fakt, że Box2D operuje w dwwymiarowym świecie, intuicyjne wydaje się korzystanie z pikseli jako jednostki. Niestety prowadzi to do obniżenia jakości symulacji i możlwości wystąpienia dziwnych zachowań. Obiekt o długości 200 pikseli zostałby zinterpretowany przez Box2D jako 45 piętrowy budynek.  
+Biorąc pod uwagę fakt, że Box2D operuje w dwuwymiarowym świecie, intuicyjne wydaje się korzystanie z pikseli jako jednostki. Niestety, prowadzi to do obniżenia jakości symulacji i możlwości wystąpienia dziwnych zachowań. Obiekt o długości 200 pikseli zostałby zinterpretowany przez Box2D jako 45 piętrowy budynek.  
 
-**Uwaga** Box2D jest przystosowany do układu jednostek MKS. Utrzymuj rozmiar poruszających się obiektów mneij więcej w granicach 0.1 - 10 metrów. Będziesz potrzebować jakiegoś systemu skalowania do renderowania tych obiektów. NIE UŻYWAJ PIKSELI.
+**Uwaga** Box2D jest przystosowany do układu jednostek MKS. Utrzymuj rozmiar poruszających się obiektów mniej więcej w granicach 0.1 - 10 metrów. Będziesz potrzebować jakiegoś systemu skalowania do renderowania tych obiektów. NIE UŻYWAJ PIKSELI.
 
 O ciałach w Box2D najlepiej jest myśleć jako poruszających się bilbordach, na których możesz umieścić swoje grafiki. Bilbord porusza się w systemie metrycznym jednak możesz skonwertować położenie w metrach na współrzędne w pikselach, korzystając z współczynnika skali. Mając dostęp do współrzędnych w pikselach możesz odpowiednio rozmieścić swoje sprite'y itp.
 
